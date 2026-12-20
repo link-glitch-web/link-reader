@@ -15,6 +15,6 @@ function cachedElectronZip() {
 
 module.exports = {
   outDir: path.join(__dirname, 'out'),
-  packagerConfig: { name: 'LinkReaderOSS', icon: path.join(__dirname,'electron/link.ico'), asar: true, electronZipDir: cachedElectronZip(), ignore: [/^\/(?!dist(?:\/|$)|electron(?:\/|$)|shared(?:\/|$)|package\.json$|LICENSE$)/] },
-  makers: [{ name: '@electron-forge/maker-squirrel', config: { name: 'LinkReaderOSS', setupIcon: path.join(__dirname,'electron/link.ico'), setupExe: 'LinkReaderOSSSetup.exe' } }]
+  packagerConfig: { name: 'LinkReaderOSS', win32metadata: { ProductName: 'Link 阅读', FileDescription: 'Link 阅读' }, icon: path.join(__dirname,'electron/link.ico'), asar: true, electronZipDir: cachedElectronZip(), ignore: [/^\/(?!dist(?:\/|$)|electron(?:\/|$)|shared(?:\/|$)|package\.json$|LICENSE$)/] },
+  makers: [{ name: '@electron-forge/maker-squirrel', config: { name: 'LinkReaderOSS', setupIcon: path.join(__dirname,'electron/link.ico'), title: 'Link 阅读', exe: 'LinkReaderOSS.exe', setupExe: 'LinkReaderSetup.exe' } }]
 }

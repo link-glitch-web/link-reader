@@ -1448,7 +1448,7 @@ async function initialize() {
   wireEvents()
   $('copyFeedback').onclick=async()=>{
     try{
-      await navigator.clipboard.writeText('Link 阅读 5.0.0 · '+(android?'Android':desktop?'Windows':'Web')+'\n操作步骤：\n实际表现：\n期望结果：')
+      await navigator.clipboard.writeText('Link 阅读 5.0.1 · '+(android?'Android':desktop?'Windows':'Web')+'\n操作步骤：\n实际表现：\n期望结果：')
       toast('已复制反馈模板')
     }catch{toast('剪贴板不可用')}
   }

@@ -14,7 +14,9 @@ let syncError
 let readingId = null
 let closeReady = false
 const devUrl = process.env.LINK_READER_DEV_URL
-if (process.env.LINK_READER_DATA_DIR) app.setPath('userData', process.env.LINK_READER_DATA_DIR)
+const profileDir = process.env.LINK_READER_DATA_DIR || path.join(app.getPath('appData'), 'LinkReaderOSS')
+app.setPath('userData', profileDir)
+app.setPath('sessionData', profileDir)
 
 function trusted(event) {
   if (event.sender !== mainWindow?.webContents || event.senderFrame !== mainWindow.webContents.mainFrame) throw new Error('请求来源无效')
