@@ -1,6 +1,6 @@
 # Link 阅读 5.0 · 开源纯净版
 
-**[下载安装包 → GitHub Releases](https://github.com/link-glitch-web/LinkReader/releases/latest)**
+**[下载安装包 → GitHub Releases](https://github.com/link-glitch-web/link-reader/releases/latest)**
 
 在 Android 手机、平板和 Windows 电脑上阅读自己的书。无需注册，书架、进度和笔记保存在本机。
 
