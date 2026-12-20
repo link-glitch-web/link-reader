@@ -1,0 +1,6 @@
+{
+  "appId": "com.linkreader.app.oss",
+  "appName": "Link 阅读 OSS",
+  "webDir": "dist",
+  "loggingBehavior": "none"
+}

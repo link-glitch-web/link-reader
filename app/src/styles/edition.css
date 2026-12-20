@@ -1,0 +1,246 @@
+/* Book cloth, stamped lettering and recessed hinge. The same coordinates are
+   used in the picker, the catalogue, the hero, and tiny four-column tiles. */
+#shelfView .book-cover[data-style] {
+  container-type:inline-size; isolation:isolate; position:relative; display:block;
+  color:#3e372c; border-radius:2px 5px 5px 2px; background:var(--paper);
+  box-shadow:1px 2px 0 #e5dccb,2px 3px 0 #8c7c6944,2px 6px 9px -4px #27180e4a,4px 14px 23px -12px #150c0b45;
+}
+.book-cover .binding,.book-cover img { position:absolute; inset:0; width:100%; height:100%; }
+#shelfView .book-cover img.custom-cover { z-index:2 }
+#shelfView .book-cover[data-style]::before {
+  content:''; position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:inherit;
+  box-shadow:inset 0 0 0 1px #32220d19,inset 0 1.5px 0 #fff5;
+  background:linear-gradient(90deg,#130c072b,transparent 3%,#ffffff29 5%,#1b100d42 6.5%,#fff4 8%,transparent 10%),
+    linear-gradient(170deg,#fff2,transparent 30%,transparent 90%,#0001);
+}
+#shelfView .book-cover[data-style]::after {
+  content:''; position:absolute; inset:0; opacity:.16; pointer-events:none; mix-blend-mode:multiply;
+  background:repeating-linear-gradient(0deg,#372a2126 0 1px,transparent 1px 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h90v90H0z'/%3E%3C/svg%3E");
+}
+#shelfView .book-cover[data-style="3"] {color:#efd59e}
+#shelfView .book-cover[data-style="8"] {color:#e6e7f0}
+#shelfView .book-cover[data-style="2"] {color:#693c47}
+#shelfView .book-cover[data-style="4"],#shelfView .book-cover[data-style="1"] {color:#213e39}
+#shelfView .book-cover[data-style="6"] {color:#1c3647}
+#shelfView .book-cover[data-style="5"] {--shift:6%;--center:55%}
+#shelfView .book-cover[data-style="0"] {--shift:3%}
+#shelfView .book-cover[data-style] .book-lettering,
+#shelfView .book-cover[data-style] small {
+  position:absolute; left:var(--center,52%); top:calc(28% + var(--shift,0%)); transform:translate(-50%,-50%);
+  width:68%; margin:0; padding:0; max-height:none; white-space:normal; text-align:center; color:inherit;
+  font:650 var(--type-size)/1.28 var(--font-serif); overflow:hidden; overflow-wrap:anywhere;
+  text-wrap:balance; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+}
+#shelfView .book-cover[data-style] small {top:calc(46% + var(--shift,0%));font:500 6.6cqi/1.15 var(--font-serif);-webkit-line-clamp:1}
+#bindingGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#bindingGrid button {display:grid;justify-items:center;gap:10px;min-width:0;padding:9px 5px;font-size:.77rem;border-radius:14px}
+#bindingGrid .book-cover {width:min(78%,94px)}
+#bindingGrid [aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--brand);color:var(--brand);background:var(--accent-soft)}
+#coverStatus {color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:14px 0;font-size:.86rem}
+#coverPicker .options button {background:var(--accent-soft);color:var(--brand);border-radius:14px;padding:10px}
+#coverPicker #uploadCover {background:var(--brand);color:var(--on)}
+#shelfView #coverPicker {max-width:520px;max-height:92dvh;margin-inline:auto}
+#bookList .completed .book-state {font-weight:650;color:var(--brand)}
+#bookList strong {text-wrap:balance;line-height:1.45;overflow:hidden}
+#bookList .book-details {min-width:0}
+#bookList .book-card {min-width:0}
+#shelfView progress {appearance:none;border:0;border-radius:20px;overflow:hidden;height:4px;accent-color:var(--brand)}
+#shelfView progress::-webkit-progress-bar {background:var(--accent-soft)}
+#shelfView progress::-webkit-progress-value {background:var(--brand);border-radius:20px}
+
+/* All software palette variables stop at the library boundary. */
+#shelfView[data-skin] {
+  --lift:0 6px 20px -12px color-mix(in srgb,var(--ink) 24%,transparent);
+  --rim:color-mix(in srgb,var(--brand) 12%,transparent);
+  background-image:radial-gradient(ellipse at 80% 0%,var(--accent-soft),transparent 64%); background-size:100% 100%;
+}
+#shelfView :is(.profileGroup,.landscape,.catalog-row,#profileStats) {box-shadow:var(--lift),inset 0 0 0 1px var(--rim)}
+#shelfView .landscape {padding:clamp(16px,3vw,32px);border-radius:24px;min-height:0}
+#shelfView .landscape {display:flex;align-items:center;gap:10px}
+#shelfView .landscape #resume {grid-template-columns:clamp(68px,9vw,102px) minmax(0,1fr);gap:5px 18px;min-width:0;flex:1}
+#shelfView #resume .book-cover {grid-row:1/6;align-self:center;width:100%}
+#shelfView #resumeButton {grid-column:2;grid-row:5;justify-self:start;margin-top:7px;min-height:38px;border-radius:23px;padding:0 17px}
+#shelfView #resumeName {font-size:clamp(19px,2.2vw,28px);letter-spacing:.01em;margin:0;line-height:1.32;text-wrap:balance}
+#shelfView #resumeMeta {margin:0 0 3px;line-height:1.4;white-space:normal}
+#shelfView #resumeLabel {font-weight:600;letter-spacing:.1em;font-size:.73rem}
+#shelfView #emptyView {display:block;min-width:0}
+#shelfView #emptyView h1 {white-space:normal;letter-spacing:0}
+#shelfView .primary-button,#lookup button {background:var(--brand);color:var(--on);box-shadow:0 4px 10px -5px var(--brand);border-radius:24px}
+#shelfView .page-heading {padding:0 16px;min-height:68px;background:transparent;border-radius:0;justify-content:space-between}
+#shelfView .page-heading h2 {font:700 clamp(26px,4vw,34px)/1.3 var(--font-serif);letter-spacing:.05em}
+#shelfView #profileStats {background:linear-gradient(115deg,var(--paper),var(--accent-soft));border-radius:22px;padding:24px 16px;gap:6px;text-align:center;margin:0 0 18px}
+#profileStats strong {margin-bottom:7px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#account .profileGroup {border-radius:20px;margin:12px 0;padding:6px 15px}
+#account .profileGroup button::before {display:none}
+#account .profileGroup > button,#account .profileGroup summary {display:flex;align-items:center;gap:12px;min-height:54px;color:var(--ink);font-family:inherit;font-size:15px;line-height:1.5;font-weight:500;text-align:start;padding:6px;list-style:none;cursor:pointer}
+#account .profileGroup > button::after,#account .profileGroup summary::after {content:'';margin-inline-start:auto;width:6px;height:6px;transform:rotate(45deg);border:solid var(--muted);border-width:1.5px 1.5px 0 0;opacity:.6}
+#account .profileGroup details[open] summary::after {transform:rotate(135deg)}
+#account :is(#notice,#about) {padding:0}
+#account .glyph {flex:none;padding:7px;width:34px;height:34px;color:var(--brand);background:var(--accent-soft);border-radius:12px}
+#account #storageHint {display:block;padding:0 6px 9px 51px;line-height:1.55}
+#shelfView .discover-tools {display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin:6px 0 16px}
+#shelfView .discover-tools button {padding:10px 3px;display:grid;place-items:center;gap:6px;min-width:0;font-size:.78rem;box-shadow:var(--lift);border-radius:16px;color:var(--ink)}
+.discover-tools .glyph {color:var(--brand)}
+#lookup {background:var(--paper);border-radius:32px;padding:4px;box-shadow:var(--lift)}
+#lookup #lookupText {min-height:42px;min-width:0;padding-left:14px}
+#lookup button {min-height:40px;padding-inline:18px}
+#ranks,#chips {scrollbar-width:none}
+#ranks button {white-space:nowrap;border:0;border-radius:15px;padding-inline:13px}
+#results .catalog-rank {justify-self:start;font:650 11px/1.5 var(--font-ui);background:var(--accent-soft);padding:1px 8px;border-radius:9px;color:var(--brand)}
+#results .catalog-row {border-radius:18px;padding:10px}
+#results .catalog-row .book-cover {width:54px}
+#results .catalog-row>button+button {border:0;min-height:40px;border-radius:14px;background:var(--accent-soft);text-align:center;align-content:center}
+#results.virtual .catalog-row>button+button {height:40px}
+#results.virtual .catalog-row>button:first-child {height:100%}
+#results .catalog-details {line-height:1.32;gap:3px}
+#shelfView .search,#filters select {background:var(--paper);box-shadow:var(--lift);border:0;border-radius:18px;color:var(--ink)}
+#filters select {appearance:none;padding:0 25px 0 12px;min-height:36px;background-image:linear-gradient(45deg,transparent 50%,var(--brand) 50%),linear-gradient(135deg,var(--brand) 50%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 9px) 52%;background-size:4px 4px;background-repeat:no-repeat}
+#shelfView .library-head {gap:10px;flex-wrap:wrap}
+#shelfView .library-head h2 {font:700 1.35rem/1.4 var(--font-serif)}
+#shelfView #chips button {font-size:.89rem;border:0;background:none;position:relative}
+#chips [aria-pressed=true]::after {content:'';position:absolute;bottom:0;left:25%;right:25%;height:3px;border-radius:4px;background:var(--brand)}
+#shelfView #rail .active {font-weight:700;border-radius:18px;background:var(--accent-soft)}
+#rail button {transition:background .18s,color .18s}
+#rail svg {transition:transform .18s}
+#shelfView button:active,dialog.panel button:active {filter:brightness(.93)}
+
+/* Reader controls inherit the reader palette, never a library skin. */
+dialog.panel {border:0;box-shadow:0 16px 80px #0f151c36;border-radius:25px;padding:22px;color:var(--ink)}
+dialog.panel::backdrop {background:#0c142048;backdrop-filter:blur(3px)}
+dialog.panel h2 {font:650 1.24rem/1.45 var(--font-serif);margin:0 0 16px}
+dialog.panel .done {width:38px;height:38px;background:var(--accent-soft);border-radius:50%;color:var(--ink);font:400 22px/1 var(--font-ui)}
+dialog.panel input[type=range],#seek {accent-color:var(--brand);min-width:0;cursor:pointer;height:28px}
+dialog.panel :is(select,input[type=text],input[type=search],input[type=number]) {border:0;border-radius:13px;background:var(--accent-soft);padding:10px;min-width:0;color:var(--ink)}
+dialog.panel input[type=checkbox] {appearance:none;flex:none;width:41px;height:24px;border-radius:14px;background:var(--edge);display:inline-grid;align-content:center;padding:3px;cursor:pointer}
+dialog.panel input[type=checkbox]:checked {background:var(--brand)}
+dialog.panel input[type=checkbox]::after {content:'';width:18px;height:18px;border-radius:100%;background:white;box-shadow:0 1px 4px #0002;transition:transform .16s}
+dialog.panel input[type=checkbox]:checked::after {transform:translateX(17px)}
+:is(#faces,#lines,#tabs) {padding:4px;background:var(--accent-soft);border-radius:16px;gap:3px}
+:is(#faces,#lines,#tabs) button {flex:1;min-width:0;border:0;border-radius:12px;background:none;color:var(--muted);padding:5px 3px}
+:is(#faces,#lines,#tabs) button[aria-pressed=true] {background:var(--paper);box-shadow:0 1px 5px #0001;color:var(--brand);font-weight:650}
+#readerView .reader-footer {border:0;border-radius:23px 23px 0 0;box-shadow:0 -5px 22px #13231812;padding-top:10px}
+#readerView .reader-footer .options:last-child button {display:flex;flex-direction:column;justify-content:center;gap:5px;align-items:center;min-height:56px;white-space:nowrap;letter-spacing:0}
+#readerView .reader-footer .glyph {width:21px;height:21px;color:var(--brand)}
+#readerView .reader-footer .progress-track {border-radius:8px;overflow:hidden}
+#actions section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#actions section button {background:var(--accent-soft);border-radius:14px;text-align:center;padding-inline:6px;color:var(--ink)}
+@media(min-width:821px){
+  #shelfView #rail button {display:flex;align-items:center;gap:8px;margin-bottom:5px}
+  #shelfView #rail .desktopAccount {display:none}
+  #shelfView #bookList:not(.rows) .book-main {max-width:208px;margin:auto}
+  #shelfView .shelf-content {padding-bottom:64px}
+  dialog:is(#more,#layout,#background,#navigate,#voice) {margin:auto auto 0;width:min(665px,92%);border-radius:26px 26px 0 0;max-height:85dvh}
+}
+@media(max-width:820px){
+  #shelfView #rail {padding:7px max(10px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));box-shadow:0 -6px 22px #1c242008;border:0;align-items:stretch}
+  #shelfView #rail button:nth-child(-n+3) {height:auto;min-height:56px;font-size:.76rem;gap:4px;margin:0 3px}
+  #shelfView .shelf-content {padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  #shelfView .page {padding-inline:max(15px,env(safe-area-inset-left)) max(15px,env(safe-area-inset-right))}
+  #shelfView .shelf-header {padding-block:10px;min-height:62px}
+  #shelfView .brand {white-space:nowrap;font-size:17px}
+  #shelfView .search {flex:1;min-width:0;padding:0 10px}
+  #shelfView .search input {min-width:0;width:100%}
+  #shelfView #importButton {font-size:13px;min-height:39px;white-space:nowrap}
+  dialog.panel {max-height:90dvh;padding:17px 17px max(20px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0}
+  dialog.panel::before {display:block;content:'';margin:-7px auto 13px;width:36px;height:4px;border-radius:10px;background:var(--edge)}
+}
+@media(max-width:650px){
+  #shelfView .landscape {display:block;padding:16px}
+  #shelfView .landscape #resume {gap:4px 16px;grid-template-columns:clamp(70px,21vw,92px) minmax(0,1fr)}
+  #shelfView #resumeButton {font-size:13px;min-height:36px}
+  #shelfView .page-heading {padding-inline:6px}
+  #shelfView #account .profileGroup {padding-inline:11px}
+  #shelfView .discover-tools:has(#wifi:not([hidden])) {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #shelfView #filters select {font-size:12px;max-width:100%;padding-inline:10px 22px}
+  #shelfView #filters {flex-wrap:wrap}
+  #bookList[data-columns="4"] strong {font-size:13px}
+}
+@media(max-width:370px){
+  #shelfView .brand img {display:none}
+  #shelfView .shelf-header nav {margin-left:8px}
+  #shelfView #profileStats {padding-inline:8px}
+  #readerView .reader-footer {padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  #rail button,#rail svg,dialog.panel input[type=checkbox]::after {transition:none}
+}
+
+#shelfView #rail button:not(.active) {background:transparent;color:var(--muted)}
+#shelfView input::placeholder {color:var(--muted);opacity:.88}
+#bookList .book-state {display:block;overflow-wrap:anywhere;line-height:18px}
+#bookList:not(.rows) .book-main {height:100%}
+#bookList:not(.rows) .book-details {display:flex;flex-direction:column;flex:1}
+#bookList:not(.rows) .book-details strong {margin-bottom:auto}
+#shelfView #rail .active {box-shadow:none}
+#shelfView #rail button {justify-content:flex-start}
+#shelfView .brand img {border-radius:9px}
+#shelfView #bindingGrid [aria-pressed=true] {outline:0}
+#shelfView #resumeButton {line-height:1.3}
+#skin .themes {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#skin button[data-art] {height:auto;min-height:54px;display:flex;justify-content:center;align-items:center;gap:9px;border:0;padding:10px;font-weight:600}
+#skin button[data-art][aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--brand);outline:0}
+#layout :is(#faces,#lines) button {background:none;color:var(--muted);padding-inline:4px}
+#layout :is(#faces,#lines) button[aria-pressed=true] {color:var(--brand);background:var(--paper);box-shadow:0 1px 5px #0001}
+dialog.panel .done:not(:focus-visible) {outline:none}
+#shelfView .brand svg path {stroke:var(--on)}
+#shelfView #bindingGrid button {height:auto}
+#shelfView #bindingGrid button:focus-visible {outline:2px solid var(--brand);outline-offset:1px}
+#readerView dialog:is(#more,#background),dialog#voice {max-height:84dvh}
+#readerView .reader-footer #seek,dialog.panel input[type=range] {appearance:none;background:transparent}
+:is(dialog.panel input[type=range],#seek)::-webkit-slider-runnable-track {background:linear-gradient(90deg,var(--brand) var(--pct,50%),var(--edge) var(--pct,50%));height:5px;border-radius:5px}
+:is(dialog.panel input[type=range],#seek)::-webkit-slider-thumb {appearance:none;background:var(--brand);border:2px solid var(--paper);height:18px;width:18px;margin-top:-6.5px;border-radius:50%;box-shadow:0 1px 5px #0003}
+@media(max-width:820px){
+  #shelfView #rail button:nth-child(-n+3){justify-content:center}
+  #shelfView .brand {gap:5px}
+  #bookList[data-columns="4"]:not(.rows) .book-state {font-size:10px;padding-right:0}
+}
+@media(min-width:821px) {
+  #shelfView #rail .active {box-shadow:inset 3px 0 var(--brand)}
+  #shelfView .landscape #resume {grid-template-columns:clamp(80px,9vw,106px) minmax(0,1fr)}
+  #shelfView #resume #resumeButton {grid-row:5}
+  #shelfView #bookList:not(.rows) .book-card {max-width:208px;width:100%;margin:auto;height:100%}
+}
+
+#skin button[data-art] {aspect-ratio:auto;line-height:1.35}
+#skin button[data-art]:not(:has(svg))::before {content:'';position:static;display:block;width:16px;height:16px;flex:none;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--paper)}
+#shelfView .brand svg {flex:none}
+#shelfView .brand svg rect {fill:var(--brand)}
+#shelfView .ridge {display:none;pointer-events:none;flex:none;width:35%;color:var(--brand);opacity:.28}
+#shelfView:not(:is([data-skin=cat],[data-skin=galaxy],[data-skin=forest],[data-skin=berry])) .ridge {display:block;order:2}
+#shelfView .landscape:has(#emptyView:not([hidden])) .ridge {display:none}
+#shelfView .page-heading {margin-bottom:7px}
+#shelfView #profileStats {border-bottom:2px solid var(--rim)}
+#readerView #background #readingThemes .themes {grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}
+#readingThemes button[data-theme] {font-size:12px;min-height:44px}
+#readerView #more :is(select,button:not(.done)) {min-height:40px;background:var(--accent-soft);border-radius:12px;margin:3px 0}
+#readerView #more label {flex-wrap:wrap;gap:6px}
+#account #profileStats strong {font-family:var(--font-ui);font-weight:700}
+#shelfView .brand {display:flex;align-items:center;gap:8px}
+#shelfView #resumeButton {padding-inline:16px}
+#readerView #chapterHeader {text-align:left}
+@media(max-width:650px){
+  #shelfView:not(:is([data-skin=cat],[data-skin=galaxy],[data-skin=forest],[data-skin=berry])) .ridge {display:none}
+  #shelfView .brand svg {width:26px;height:26px}
+}
+@media(max-width:370px){
+  #shelfView .brand svg {display:none}
+}
+#shelfView .discover-tools {grid-template-columns:repeat(4,minmax(0,1fr))}
+#shelfView #downloads:empty {display:none}
+#shelfView #downloads {max-height:28vh;overflow:auto;border-radius:14px}
+#shelfView #downloads .download-row button,#shelfView #cancelDownload {
+  background:var(--paper);color:var(--ink);border:1px solid var(--brand);border-radius:12px;
+  min-height:42px;padding:0 12px;white-space:nowrap;opacity:1
+}
+#shelfView #downloads .download-row button:first-of-type,
+#shelfView #downloads .download-row button:active {background:var(--brand);color:var(--on)}
+dialog.panel .bookActions {position:sticky;bottom:0;display:flex;gap:8px;background:var(--paper);padding-block:10px}
+dialog.panel .bookActions button {flex:1;padding:6px;min-height:44px;border-radius:12px;background:var(--accent-soft);color:var(--ink)}
+dialog.panel .bookActions :is(#fileSave,#cacheAll) {flex:1.5;background:var(--brand);color:var(--on,#fff);white-space:normal}
+#account #noticeUrl.unread {position:relative;padding-inline-end:38px}
+#account #noticeUrl.unread::before {content:"";display:block;position:absolute;inset-inline-end:24px;top:calc(50% - 4px);width:8px;height:8px;background:#e54242;border-radius:50%;flex:none}
+#importantNotice:not([hidden]) {display:flex;align-items:center;background:var(--accent-soft);border-radius:14px;padding-inline:10px}
+#importantNotice button {color:var(--ink);min-height:42px}
+#readNotice {flex:1;text-align:start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#dismissNotice {width:44px}

@@ -1,0 +1,243 @@
+/* Local artwork only. Keep variables off the document and the reader. */
+#shelfView[data-skin=cat], #skin [data-art=cat], body:has(#shelfView:not([hidden])) [data-dress=cat] {
+  --bg:#fdf6ec; --paper:#fffdfa; --brand:#99491e; --ink:#583721; --on:#fffaf3;
+  --tint:#fff0dc; --line:#e9cba8; --glaze:linear-gradient(115deg,var(--brand),#bc632f);
+  --banner:url('/skins/cat/banner.webp'); --tile:url('/skins/cat/tile.webp');
+  --shelf:url('/skins/cat/shelf.webp'); --discover:url('/skins/cat/discover.webp'); --account:url('/skins/cat/account.webp');
+}
+#shelfView[data-skin=galaxy], #skin [data-art=galaxy], body:has(#shelfView:not([hidden])) [data-dress=galaxy] {
+  --bg:#12182b; --paper:#202b45; --brand:#bdceff; --ink:#ebf1ff; --on:#182541;
+  --tint:#364667; --line:#546589; --glaze:linear-gradient(115deg,var(--brand),#f4e2c2);
+  --banner:url('/skins/galaxy/banner.webp'); --tile:url('/skins/galaxy/tile.webp');
+  --shelf:url('/skins/galaxy/shelf.webp'); --discover:url('/skins/galaxy/discover.webp'); --account:url('/skins/galaxy/account.webp');
+}
+#shelfView[data-skin=berry], #skin [data-art=berry], body:has(#shelfView:not([hidden])) [data-dress=berry] {
+  --bg:#fff5f7; --paper:#fffcfb; --brand:#a23855; --ink:#633445; --on:#ffffff;
+  --tint:#fce2e8; --line:#e6adba; --glaze:linear-gradient(115deg,var(--brand),#c75370);
+  --banner:url('/skins/berry/banner.webp'); --tile:url('/skins/berry/tile.webp');
+  --shelf:url('/skins/berry/shelf.webp'); --discover:url('/skins/berry/discover.webp'); --account:url('/skins/berry/account.webp');
+}
+#shelfView[data-skin=forest], #skin [data-art=forest], body:has(#shelfView:not([hidden])) [data-dress=forest] {
+  --bg:#132922; --paper:#203d33; --brand:#c5e5ac; --ink:#ecf8e9; --on:#17392c;
+  --tint:#395a49; --line:#507661; --glaze:linear-gradient(115deg,var(--brand),#f5e7aa);
+  --banner:url('/skins/forest/banner.webp'); --tile:url('/skins/forest/tile.webp');
+  --shelf:url('/skins/forest/shelf.webp'); --discover:url('/skins/forest/discover.webp'); --account:url('/skins/forest/account.webp');
+}
+#shelfView.dressed {
+  position:relative; isolation:isolate; --offset:210px; --hero:190px;
+  background:var(--bg);
+}
+.skinTexture {display:none}
+#shelfView.dressed > .skinTexture {
+  display:block; position:absolute; inset:0; pointer-events:none; z-index:-2;
+  background-image:var(--tile); background-repeat:repeat; background-size:288px 288px;
+  opacity:.9;
+}
+#shelfView.dressed::before {
+  content:''; pointer-events:none; position:absolute; z-index:-1; inset:0 0 auto var(--offset);
+  height:calc(var(--hero) * 1.36);
+  background:linear-gradient(to bottom,transparent 53%,var(--bg) 94%),
+    linear-gradient(to right,var(--bg) 0%,transparent 65%),
+    var(--banner) no-repeat right top / auto 100%,var(--bg);
+  mask-image:linear-gradient(black 48%,#000e 64%,#0007 79%,transparent 97%);
+}
+#shelfView[data-skin=forest]::before {
+  mask-image:linear-gradient(black 52%,transparent 96%),linear-gradient(to left,transparent,#000a 3%,black 9%);
+  mask-composite:intersect;
+}
+#shelfView.dressed .shelf-header {min-height:var(--hero);justify-content:flex-start}
+#shelfView.dressed .shelf-header nav {margin:0;max-width:55%;width:380px}
+#shelfView.dressed .shelf-header .search {min-width:0;flex:1}
+#shelfView.dressed .shelf-content {padding-top:0}
+#shelfView.dressed .page {background:transparent;padding-top:0}
+#shelfView.dressed .page-heading {min-height:var(--hero);padding:0 5px}
+#shelfView.dressed .page-heading h2 {color:var(--ink)}
+#shelfView.dressed .brand svg {display:none}
+#shelfView.dressed .brand::before {content:'';width:36px;height:36px;background:var(--shelf) center/89% no-repeat var(--tint);border-radius:13px}
+#shelfView.dressed #rail {background:var(--paper);border-color:var(--line)}
+#shelfView.dressed #rail button:nth-child(-n+3) svg {display:none}
+#shelfView.dressed #rail .skinIcon {
+  display:block;width:26px;height:26px;margin:0;flex:none;
+  background:var(--shelf) center/contain no-repeat;opacity:.76;
+}
+#shelfView.dressed #rail button:nth-child(2) .skinIcon {background-image:var(--discover)}
+#shelfView.dressed #rail button:nth-child(3) .skinIcon {background-image:var(--account)}
+#shelfView.dressed #rail button.active {
+  background:radial-gradient(ellipse at top,color-mix(in srgb,var(--brand) 20%,var(--tint)),var(--tint) 78%);
+  color:var(--ink);border-radius:30px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 55%,transparent)
+}
+#shelfView.dressed #rail .active .skinIcon {opacity:1}
+#shelfView.dressed :is(#account .glyph,.discover-tools .glyph) {
+  color:var(--brand);background:linear-gradient(135deg,var(--tint),var(--accent-soft));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 50%,transparent);
+  width:34px;height:34px;padding:7px;border-radius:12px
+}
+#shelfView.dressed :is(.landscape,#profileStats,.profileGroup,.catalog-row,.discover-tools button,#downloads .download-row) {
+  background:var(--card,var(--paper));border:1px solid var(--line);box-shadow:var(--shadow);
+  border-radius:var(--round,19px);backdrop-filter:var(--blur,none)
+}
+#shelfView[data-skin=cat] {
+  --shadow:0 9px 23px -10px #a4643b40,0 2px 5px #8b4b1c08;
+  --round:25px; --card:linear-gradient(125deg,#fffefa,#fff7eb);--mark:'●'
+}
+#shelfView[data-skin=galaxy] {
+  --shadow:inset 0 1px #ccdbff15,0 6px 18px #070f2424;
+  --card:linear-gradient(125deg,#2f405fba,#202b45bd);--blur:blur(9px);--mark:'✦'
+}
+#shelfView[data-skin=forest] {
+  --shadow:inset 0 1px #d4f7bd16,0 6px 18px #071e161f;
+  --card:radial-gradient(ellipse at top right,#456552a6,#1c382eda 72%);--blur:blur(9px);--mark:'✧'
+}
+#shelfView[data-skin=berry] {--shadow:0 4px 0 #e795ac20;--round:13px;--mark:'♥'}
+#shelfView.dressed[data-skin=berry] :is(.landscape,#profileStats,.profileGroup,.catalog-row,.discover-tools button) {
+  border-style:dashed;position:relative
+}
+#shelfView[data-skin=berry] :is(.landscape,.profileGroup)::after {
+  content:'';position:absolute;pointer-events:none;right:19px;top:-3px;width:48px;height:11px;
+  background:repeating-linear-gradient(45deg,#ee8fa855 0 4px,#ffcedb70 4px 8px);transform:rotate(6deg)
+}
+#shelfView.dressed #profileStats {position:relative;padding-top:51px;overflow:hidden}
+#shelfView.dressed #profileStats::before {
+  position:absolute;inset:13px 17px auto;height:23px;color:var(--brand);
+  font:600 11px/19px var(--font-ui);letter-spacing:.16em;text-align:left
+}
+#shelfView[data-skin=cat] #profileStats::before {
+  content:'午后 · 阅读明信片';border-bottom:3px double var(--line)
+}
+#shelfView[data-skin=cat] #profileStats::after {
+  content:'';position:absolute;top:6px;right:18px;width:32px;height:32px;border:3px double var(--line);border-radius:50%;
+  background:var(--shelf) center/79% no-repeat var(--paper);transform:rotate(17deg)
+}
+#shelfView[data-skin=galaxy] #profileStats::before {
+  content:'✦  星海船票    /    № 0520';border-bottom:1px dashed #94b3df99;
+  background:repeating-linear-gradient(90deg,#bacffb99 0 1px,transparent 1px 4px,#bacffb99 4px 6px,transparent 6px 10px) right 2px/51px 14px no-repeat
+}
+#shelfView[data-skin=berry] #profileStats::before {
+  content:'手账 · 今日记录';text-align:center;
+  background:repeating-linear-gradient(90deg,#d4939d 0 4px,transparent 4px 12px) left center/33px 13px no-repeat,
+    repeating-linear-gradient(90deg,#d4939d 0 4px,transparent 4px 12px) right center/33px 13px no-repeat
+}
+#shelfView[data-skin=forest] #profileStats::before {
+  content:'林间观察手记';border-bottom:1px solid var(--line);
+  background:radial-gradient(circle at 95% 28%,#fff3a8 1px,#fce77930 3px,transparent 11px),radial-gradient(circle at 88% 53%,#fff3a8 1px,transparent 3px)
+}
+#shelfView.dressed :is(.primary-button,#lookup button,#ranks [aria-pressed=true]) {
+  color:var(--on);background:var(--glaze);box-shadow:inset 0 1px #fff4,0 3px 8px #0001
+}
+#shelfView.dressed :is(.search,#filters select,#lookup) {
+  border:1px solid var(--line);background-color:var(--paper);box-shadow:var(--shadow)
+}
+#shelfView.dressed #chips [aria-pressed=true] {color:var(--brand);border-bottom:0;background:transparent}
+#shelfView.dressed #downloads .download-row {border-radius:14px}
+#shelfView.dressed .discover-tools button {border-radius:15px}
+.meterTrack {display:block;position:relative;line-height:0;min-width:0}
+#resume .meterTrack {grid-column:2;max-width:17rem}
+#shelfView .meterTrack progress {width:100%}
+#shelfView.dressed .meterTrack:has(progress:not([value="0"]))::after {
+  content:var(--mark);font:11px/1 sans-serif;position:absolute;left:clamp(5px,var(--at),100% - 5px);
+  top:50%;transform:translate(-50%,-50%);color:var(--brand);text-shadow:0 0 3px var(--paper)
+}
+#skin .themes button[data-art]:is([data-art=cat],[data-art=galaxy],[data-art=berry],[data-art=forest]) {
+  position:relative;isolation:isolate;overflow:hidden;align-items:flex-end;justify-content:start;
+  background:var(--bg);height:clamp(80px,12vh,130px);padding:8px 10px;font-size:.85rem
+}
+#skin .themes button[data-art]:not(:has(svg)):is([data-art=cat],[data-art=galaxy],[data-art=berry],[data-art=forest])::before {
+  content:'';position:absolute;inset:2px;width:auto;height:auto;border-radius:12px;z-index:-1;
+  background:linear-gradient(40deg,var(--bg) 13%,transparent 55%),var(--banner) right top/cover no-repeat;box-shadow:none
+}
+body:has(#shelfView:not([hidden])) :is(dialog,#toast)[data-dress]:not([data-dress=""]) {
+  --accent-soft:var(--tint);--edge:var(--line);--muted:color-mix(in srgb,var(--ink) 75%,var(--bg));
+  background:var(--paper);color:var(--ink);border:1px solid var(--line)
+}
+#shelfView.dressed dialog.panel, #shelfView.dressed .page dialog.panel {background:var(--paper);color:var(--ink)}
+#shelfView.dressed dialog.panel h2,body:has(#shelfView:not([hidden])) dialog[data-dress]:not([data-dress=""]) h2 {
+  color:var(--ink);border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--paper),var(--tint));padding:8px 10px;border-radius:13px
+}
+#shelfView.dressed .skinEmpty, #trash:not([data-dress=""]) .skinEmpty {text-align:center;padding:20px 0;color:var(--ink)}
+#shelfView.dressed .skinEmpty::before, #trash:not([data-dress=""]) .skinEmpty::before {
+  content:'';display:block;margin:0 auto 9px;width:38px;height:38px;background:var(--account) center/contain no-repeat
+}
+@media(max-width:820px){
+  #shelfView.dressed {--offset:0px;--hero:clamp(116px,34vw,165px)}
+  #shelfView.dressed::before {background-size:auto,auto,100% auto,auto}
+  #shelfView.dressed .shelf-header {flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding-top:10px}
+  #shelfView.dressed .shelf-header nav {flex:none;max-width:60%;width:270px;gap:6px}
+  #shelfView.dressed #importButton {font-size:0;padding:0;gap:0}
+  #shelfView.dressed #rail button:nth-child(-n+3) {display:flex;align-items:center;flex-direction:column;border-radius:22px;padding:4px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  #shelfView:not([hidden]):is([data-skin=galaxy],[data-skin=forest])::after {
+    content:'';position:absolute;pointer-events:none;z-index:-1;top:18px;right:5%;width:140px;height:80px;
+    background:radial-gradient(circle at 33% 47%,#ffefad 1px,transparent 2px),radial-gradient(circle at 73% 20%,#fff 1px,transparent 2px),radial-gradient(circle at 93% 76%,#ffefad 1px,transparent 2px);
+    animation:skinLights 7s ease-in-out infinite alternate
+  }
+}
+@keyframes skinLights {from {opacity:.18} to {opacity:.78}}
+
+#shelfView.dressed #chips [aria-pressed=true]::after {background:var(--glaze)}
+#shelfView.dressed #wifi {font-size:clamp(11px,2.9vw,13px)}
+#skin[data-palette] {
+  --accent-soft:color-mix(in srgb,var(--brand) 13%,var(--paper));--edge:color-mix(in srgb,var(--ink) 20%,transparent);
+  --muted:color-mix(in srgb,var(--ink) 74%,var(--paper));color:var(--ink);background:var(--paper)
+}
+#skin[data-palette] h2 {color:var(--ink);background-color:var(--paper)}
+#skin .followRow {font-weight:600;font-size:15px}
+#skin #skinSlots:not([hidden]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:6px}
+#skinSlots button {display:grid;gap:4px;text-align:left;padding:10px;border-radius:14px;color:var(--ink);background:var(--bg);border:1px solid var(--edge)}
+#skinSlots button[aria-pressed=true] {background:var(--accent-soft);border-color:var(--brand);color:var(--brand)}
+#skinSlots small {font-size:11px}
+#skinSlots strong {font-size:15px}
+#skin #skinHint {margin:7px 0 0;font-size:12px}
+#skin h3 {font-size:14px;margin:12px 0 7px}
+#skin .themes {gap:8px;margin-bottom:0}
+#skin .themes button {min-height:45px}
+#skin h2 {margin-bottom:5px}
+#skin #skinFollow:checked::after {background:var(--on,#fff)}
+@media(max-width:360px){
+  #skinSlots button {padding:7px 4px}
+  #skinSlots small {font-size:10px}
+  #skin .themes button {padding:6px;font-size:12px}
+}
+@media(min-width:510px) and (max-width:820px){
+  #shelfView.dressed::before {background-size:auto,auto,auto 100%,auto}
+}
+
+#shelfView #wifi span span {white-space:nowrap}
+#shelfView.dressed #ranks button[aria-pressed=true]:not(:focus-visible) {outline:0}
+#shelfView.dressed #ranks button[aria-pressed=true] {border:0}
+#shelfView.dressed #rail .skinIcon {filter:saturate(1.05) contrast(1.04)}
+#shelfView.dressed:is([data-skin=cat],[data-skin=berry]) #rail .skinIcon {filter:saturate(1.13) contrast(1.08) brightness(.92)}
+#shelfView.dressed #rail button.active .skinIcon {filter:saturate(1.14) contrast(1.07)}
+#shelfView.dressed #profileStats {color:var(--ink)}
+#shelfView.dressed #noteQuery, #shelfView.dressed #noteTag {
+  background:var(--tint);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px
+}
+/* Paint the shell behind system bars. Only its content needs the top inset.
+   The reader keeps its original #app padding and immersive behaviour. */
+#app:has(> #shelfView:not([hidden])) {padding-block:0}
+#app > #shelfView {padding-top:env(safe-area-inset-top)}
+#shelfView.dressed::before {top:env(safe-area-inset-top)}
+#shelfView:not(.dressed) .page {padding-top:20px}
+#shelfView.dressed[data-skin=berry] :is(#chips button[aria-pressed=true],#ranks button) {border-radius:18px}
+#shelfView.dressed[data-skin=forest] #rail button.active {background:radial-gradient(ellipse at 45% 10%,#79966270,transparent 70%),var(--tint)}
+@media(prefers-reduced-motion:no-preference){
+  #shelfView, #shelfView #rail {transition:background-color .18s ease}
+}
+
+/* Statistics live outside the shelf. Resolve chart surfaces independently
+   of the system palette and reader wallpaper. */
+body:has(#shelfView:not([hidden])) #stats:is([data-dress=galaxy],[data-dress=forest]) {
+  color-scheme:dark; --bg-elevated:var(--bg); --accent:var(--brand); --heat-min:.5;
+}
+#stats:is([data-dress=galaxy],[data-dress=forest]) :is(#week,.chart) {
+  color:var(--ink); background-color:var(--bg); box-shadow:inset 0 0 0 1px var(--line);
+}
+#stats:is([data-dress=galaxy],[data-dress=forest]) #week {
+  background-image:repeating-linear-gradient(transparent 0 30px,color-mix(in srgb,var(--line) 45%,transparent) 30px 31px);
+}
+#stats:is([data-dress=galaxy],[data-dress=forest]) #week button::before {
+  background:linear-gradient(var(--brand),color-mix(in srgb,var(--brand) 65%,var(--bg)));
+}
+#stats:is([data-dress=galaxy],[data-dress=forest]) #week:not([data-value=""])::before {display:none}
+#stats:is([data-dress=galaxy],[data-dress=forest]) #goal {background:var(--bg);color:var(--ink)}
+#stats:is([data-dress=galaxy],[data-dress=forest]) #summary {background:var(--tint);color:var(--ink)}

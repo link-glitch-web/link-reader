@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Link 阅读 OSS</string>
+    <string name="title_activity_main">Link 阅读 OSS</string>
+    <string name="package_name">com.linkreader.app.oss</string>
+    <string name="custom_url_scheme">com.linkreader.app.oss</string>
+</resources>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf9f5" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src blob: 'self'; font-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' http: https://www.moedict.tw; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <link rel="icon" href="./src/link.png">
+  <title>Link 阅读</title>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" class="art-library"></svg>
+  <div id="app">
+    <main id="shelfView" class="shelf-view">
+      <div class="skinTexture" aria-hidden="true"></div>
+      <aside id="rail"><button id="homeTab"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M3 5h5v15H3zM9 5h4v15H9zm6 1 4-1 3 14-4 1z"/></svg>书架</button><button data-open="discover"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 5 5"/></svg>找书</button><button data-open="account"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 8 0 0 1 16 0"/></svg>我的</button><button data-open="notes"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 4h13v16H4zM8 10l10-8 3 3-10 9-4 1z"/></svg>我的笔记</button><button data-click="statsButton"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 20V9m7 11V3m7 17v-7"/></svg>阅读时光</button><button data-click="syncToggle"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg>同步与传书</button><button data-open="account" class="desktopAccount"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 6h16v14H4zM8 6V3h8v3M8 12h8"/></svg>备份与设置</button></aside><div hidden><button id="statsButton" class="nav-button" aria-label="阅读统计"><svg viewBox="0 0 24 24"><path d="M5 20v-7m7 7V4m7 16V9"/></svg><span id="today"></span></button>
+          <button id="appearance" class="nav-button" aria-label="切换应用主题"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 1 0 0 18c5 0-2-6 3-6 8 0 6-12-3-12Z"/><circle cx="7" cy="12" r=".7"/><circle cx="10" cy="8" r=".7"/><circle cx="15" cy="8" r=".7"/></svg><span>主题</span></button>
+          <button id="syncToggle" class="nav-button" type="button" hidden aria-expanded="false" aria-controls="syncPanel"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L4 9m0-5v5h5m-5 5a8 8 0 0 0 14 4l2-3m0 5v-5h-5"/></svg>同步</button>
+          </div>
+      <section id="account" class="panel page" hidden><header class="page-heading"><h2>我的</h2></header>
+        <button id="profileStats" data-click="statsButton"></button>
+        <section class="profileGroup"><button class="duplicates" data-click="statsButton">阅读时光</button><button class="duplicates" data-open="notes">我的笔记</button><button id="profileFavorites">我的收藏</button></section>
+        <section class="profileGroup"><button data-click="appearance">软件主题</button></section>
+        <section class="profileGroup"><button id="backupOpen">备份与恢复</button><button class="duplicates" data-click="syncToggle">同步与传书</button><button id="trashOpen">书架回收站</button><small id="storageHint"></small></section>
+        <section class="profileGroup"><button id="noticeUrl">自定义书源指南</button>
+        <details id="notice"><summary id="headline" data-id="5.0.0">5.0 更新日志与使用技巧</summary><p id="noticeBody">书架支持批量导入和九款精装封面。长按书封（电脑右键）可换封、分组或多选。自行添加书源后，找书会逐步显示结果，点书名即可收藏或下载。阅读时可切换横屏双页，长按文字记笔记，在“我的笔记”导出 TXT。平移、覆盖和仿真翻页都支持左右翻页，调整字号、边距或旋转屏幕后会重新计算页码。软件主题可为白日与夜间分别选色，阅读配色独立保留。换机前请导出本地备份和书源，新备份包含阅读时长与热力图。</p><button id="ack">已知晓</button></details>
+        <details id="about"><summary>关于与反馈 · Link 阅读 5.0.0</summary><p>书籍和批注保存在本机。卸载前请先导出备份。在线书源由第三方提供。反馈问题请前往项目的 GitHub Issues。</p><button id="copyFeedback">复制反馈模板</button></details></section></section>
+      <section id="discover" class="panel page" hidden><header class="page-heading"><h2>找书</h2></header><div class="discover-tools"><button data-click="importButton">从本机导入</button><button data-open="sourcePage">书源管理</button><button id="favorites">我的收藏</button><button id="wifi"><span>Wi-Fi <span>网页传书</span></span></button></div>
+        <form id="lookup"><input id="lookupText" placeholder="搜索书名或作者"><button class="link">搜索</button></form>
+        <div id="history"></div>
+
+        <dialog id="sourcePage" class="panel"><h2>书源管理<button class="done">完成</button></h2><p>本应用不预装书源。请选择自定义 JSON 文件，或粘贴你有权使用的订阅地址。仅支持声明式规则，请勿使用动态脚本。</p><input type="file" id="sourceFile" accept=".json,application/json"><h3>Calibre / Komga / OPDS</h3><textarea id="sourceText" placeholder="HTTPS 订阅、OPDS 地址或书源 JSON"></textarea><label><input id="lan" type="checkbox">允许连接本机 / 局域网私有书库</label>
+        <button id="subscribe">导入</button><button id="testSources">测速</button><button id="refreshSources">刷新订阅</button><button id="exportSources">导出配置</button><div id="sources"></div><p id="sourceHint"></p></dialog>
+        <section id="downloads" aria-live="polite"></section><p id="catalogHint"></p><div id="transferProgress" hidden><progress id="downloadProgress"></progress> <output id="speed"></output> <button id="cancelDownload">取消</button></div><section id="results"></section></section>
+      <dialog id="notes" class="panel"><h2>我的笔记<button class="done">完成</button></h2><input id="noteQuery" placeholder="按书名、摘录或想法筛选"><select id="noteTag" aria-label="按标签筛选"><option value="">全部标签</option></select><select id="notePeriod" aria-label="笔记时间"><option value="all">全部</option><option value="today">今天</option><option value="week">近7天</option><option value="month">本月</option><option value="choose">按月</option></select><input type="month" id="noteMonth" aria-label="选择月份" hidden>
+      <div class="options"><button class="link" id="exportNotes">导出为 TXT 纯文本</button><button class="link" id="copyNotes">一键复制纯文本</button></div><section id="noteList"></section></dialog>
+      <dialog id="coverPreview" class="panel"><h2>封面预览<button class="done">完成</button></h2><div id="coverPreviewArt"></div><label>试配书名<input id="coverTrialTitle" type="text" maxlength="100"></label></dialog>
+      <dialog id="coverPicker" class="panel"><h2>更换封面<button class="done">完成</button></h2>
+        <div class="options"><button id="uploadCover">从相册或本地上传</button><button id="resetCover">恢复默认封面</button></div>
+        <p id="coverStatus" role="status"></p><div id="bindingGrid"></div>
+      </dialog>
+      <dialog id="actions" class="panel"><h2>管理书籍<button class="done">完成</button></h2><section></section></dialog>
+      <header class="shelf-header">
+        <div class="brand"><img width="40" height="40" src="./src/link.png" alt="">Link 阅读</div>
+        <nav><label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="搜索书名" placeholder="搜索书名"></label>
+          <button id="importButton" aria-label="导入书籍" class="primary-button" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>导入书籍</button>
+        </nav>
+      </header>
+      <section class="shelf-content">
+        <section id="syncPanel" class="sync-panel" hidden aria-label="电脑与手机同步"><button id="syncClose" class="sync-close" type="button" aria-label="关闭同步面板" title="关闭">×</button>
+          <div id="desktopPair" hidden><strong>电脑配对信息</strong><p>电脑和手机连在同一热点时，两端返回书架，在手机上扫码并点击“立即同步”。</p><img id="pairQr" alt="手机扫码配对二维码" hidden /><p id="pairAddresses"></p><p>5 分钟内有效，一次配对后失效。关闭面板或闲置 10 分钟后停止同步。</p><strong id="pin"></strong><button class="sync-toggle" id="revoke">撤销全部配对</button><label>临时配对码 <input id="pairSecret"  readonly aria-label="配对密钥" /></label></div>
+          <div id="mobilePair" hidden><strong>同步书籍与阅读位置</strong><p>电脑端 Link 阅读须保持打开，手机与电脑须连在同一热点。两端先返回书架。新书会双向传输，已有书同步阅读位置，同时合并阅读时长和热力图。两端进度冲突时由你选择。</p><button id="scanPair" class="sync-toggle" type="button">拍照扫描电脑二维码</button><button id="choosePair" class="sync-toggle" type="button">从相册选择二维码照片</button><input id="pairImage" type="file" accept="image/*" capture="environment" hidden /><input id="pairGallery" type="file" accept="image/*" hidden /><label>电脑局域网地址 <input id="syncAddress" inputmode="decimal" placeholder="例如 10.148.56.85" /></label><label>首次配对请输入电脑显示的 6 位 PIN <input id="phonePin" inputmode="numeric" maxlength="6" /></label><label>配对码 <input id="syncSecret" type="password"  placeholder="扫码后自动填入，也可手动输入" /></label><button id="syncNow" class="primary-button" type="button">立即同步</button><p id="syncStatus" role="status"></p></div>
+        </section>
+        <input id="bookCoverFile" type="file" accept="image/*" hidden /><input id="fileInput" type="file" multiple hidden />
+        <section class="landscape">
+          <div id="emptyView" hidden>
+
+            <h1>导入书籍开始阅读</h1>
+            <p>TXT · PDF · EPUB · MOBI · AZW3 · FB2 · CBZ</p>
+            <button class="primary-button" id="emptyImportButton">导入书籍</button>
+          </div>
+          <div id="resume" hidden>
+            <span class="kicker" id="resumeLabel"></span>
+            <h1 id="resumeName"></h1>
+            <p id="resumeMeta"></p><span class="meterTrack"><progress id="resumeMeter" aria-label="最近阅读进度" max="100"></progress></span>
+            <button id="resumeButton" class="primary-button"></button>
+          </div>
+        </section>
+        <div class="library-head">
+          <h2><span id="shelfTitle">我的书架</span> <span id="bookCount" class="count">0</span></h2>
+          <div id="filters" hidden>
+            <select id="gridColumns" aria-label="每行显示数量"><option value="auto">自动列数</option><option value="3">每行 3 本</option><option value="4">每行 4 本</option></select>
+            <select id="order" aria-label="书架排序"><option value="recent">最近阅读</option><option value="new">最新导入</option><option value="name">书名顺序</option></select>
+          </div>
+          <span id="sampleHint">从本机导入第一本书</span>
+        </div>
+        <div id="chips"><button aria-pressed="true">全部</button><button>在读</button><button>未读</button><button>已读完</button><button id="listMode">列表</button></div>
+        <div id="batch" class="options" hidden><span id="selectedCount"></span><button id="moveBatch">移入分组</button><button id="finishBatch">已读完</button><button id="removeBatch">删除</button><button id="cancelBatch">取消</button></div>
+        <div id="bookList" class="book-grid" aria-live="polite"></div>
+        <p id="noMatch" hidden>没有找到这本书，试试其他关键词。</p>
+      </section>
+    </main>
+    <main id="readerView" class="reader-view" hidden>
+      <header class="reader-header"><button id="backButton" class="back-button" type="button">← 返回书架</button><strong id="bookTitle" class="reader-title"></strong><span id="formatBadge" class="format-badge"></span><button id="addMark" aria-label="书签"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><button data-click="listen" id="topVoice">听书</button><button data-click="navOpen" aria-label="搜索正文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 5 5"/></svg></button><button data-open="more" aria-label="更多设置">•••</button></header>
+      <div id="pull" hidden>松开切换书签</div>
+      <dialog id="background" class="panel"><h2>外观与背景<button class="done">完成</button></h2>
+        <label>亮度<input id="brightness" type="range" min="35" max="100" value="100"><button id="systemLight">跟随系统</button><button id="night">夜间</button></label><div id="readingThemes"><div class="themes" aria-label="阅读主题"><button data-theme="paper">宣纸暖白</button><button data-theme="pure">极简纯白</button><button data-theme="bamboo">青竹护眼</button><button data-theme="parchment">羊皮暖褐</button><button data-theme="dusk">暮色柔灰</button><button data-theme="amoled">墨夜纯黑</button><button data-theme="xuan-grain">松烟</button><button data-theme="celadon">青瓷</button><button data-theme="kraft">牛皮</button><button data-theme="sakura-paper">樱纸</button><button data-theme="deep-sea">深海</button><button data-theme="pine-night">松林</button></div></div><h3>阅读壁纸</h3>
+          <div id="walls" class="swatches"><button data-art="plain">纯色</button><button data-art="linen">亚麻</button><button data-art="mist">薄雾</button><button data-art="leaf">淡竹</button><button data-art="own">自选</button></div>
+          <input id="wallFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <label id="veilLabel">壁纸浓度<input id="veil" type="range" min="2" max="24" value="10"><output id="veilValue"></output></label>
+          <button class="link" id="chooseWall">从相册选图</button><button class="link" id="removeWall" hidden>移除自选图片</button>
+          <p id="wallHint" role="status"></p></dialog>
+      <dialog id="more" class="panel"><h2>更多设置<button class="done">完成</button></h2><button id="switchSource">换源</button><button id="sideToggle">右侧批注栏</button><button id="readerFullscreen" hidden>全屏阅读</button><h3>专注阅读</h3>
+<label>环境声<select id="noise"><option>关闭</option><option>溪流</option><option>林间风声</option><option>森林晨光</option></select></label>
+<label>专注时长<select id="focusLength"><option value="25">25 分钟</option><option value="45">45 分钟</option></select></label>
+<button id="focusStart">开始专注</button> <button id="focusStop">结束</button> <output id="focusTime"></output><label>翻页方式<select id="turn"><option value="auto">自动（单页滚动，双页翻页）</option><option value="scroll">连续滚动</option><option value="tap">轻点左右翻页</option><option value="swipe">平滑翻页</option><option value="cover">覆盖翻页</option><option value="curl">仿真</option></select></label>
+        <label>音量键翻页<input id="volume" type="checkbox"></label>
+        <label>自动滚屏<input id="autoScroll" type="checkbox"><input type="range" min=".5" max="3" step=".25" value="1" id="pace"><output id="paceValue">1×</output></label>
+        <label>页脚状态栏<input type="checkbox" id="micro"></label><details id="edgeOptions"><summary>页眉与页脚内容</summary><label>章节名<input type="checkbox" data-edge="chapter" checked></label><label>当前时间<input type="checkbox" data-edge="time" checked></label><label>手机电量<input type="checkbox" data-edge="battery" checked></label><label>全书进度<input type="checkbox" data-edge="total" checked></label><label>本章进度（TXT）<input type="checkbox" data-edge="chapter-progress"></label></details><p id="turnHint"></p><div id="codec"><label for="encodingSelect">编码</label><select id="encodingSelect" aria-label="文本编码"><option value="auto">自动识别</option><option value="utf-8">UTF-8</option><option value="gb18030">GBK</option></select></div><div class="reader-toolbar"><span id="readingStatus" class="reading-status"></span>
+        <button id="crop" hidden>裁白边</button><button id="outline" hidden>大纲</button><button id="invert" hidden>夜间反色</button>
+        <div id="pdfControls" class="controls" hidden><button id="zoomOut" class="small-button" type="button" aria-label="缩小 PDF">−</button><span id="zoomValue">100%</span><button id="zoomIn" class="small-button" type="button" aria-label="放大 PDF">＋</button></div>
+      </div><button data-click="endNotes">导出本书笔记</button></dialog>
+      <div id="ebook" hidden></div>
+      <dialog class="panel" id="toc"><h2>目录<button class="done">完成</button></h2><div class="options"><button data-click="prevChapter">上一章</button><button data-click="nextChapter">下一章</button></div><section></section></dialog>
+      <div id="preview" hidden><button id="goBack">← 回到原处</button><button id="stay">从这里继续</button></div>
+      <div id="openStatus" class="open-status" hidden>正在打开书籍…</div>
+      <div id="txtReader" class="reading-surface txt-reader" tabindex="0"><article id="txtContent" class="txt-content"><div id="txtTopSpacer"></div><div id="txtParagraphs"></div><div id="txtBottomSpacer"></div></article></div>
+      <div id="pdfReader" class="reading-surface pdf-reader" tabindex="0" hidden><div id="pdfLoading" class="pdf-loading">正在打开 PDF…</div><div id="pdfPages" class="pdf-pages"></div></div>
+      <small id="edgeInfo" hidden><span id="edgeChapterProgress"></span><span id="edgeTotalProgress"></span><time id="edgeTime"></time><span id="edgeBattery"></span></small><small id="leftNumber"></small><small id="rightNumber"></small><small id="chapterHeader"></small>
+      <aside id="finish" hidden><button id="dismissEnd" aria-label="关闭">×</button><strong>本书已读完</strong><p id="endStats"></p>
+      <button id="finished">标记已读完</button><button id="endNotes">导出全部笔记</button><button id="souvenir">生成读完纪念卡</button></aside>
+      <aside id="sideNotes" hidden></aside><footer class="reader-footer"><output id="seekHint" hidden></output><div class="progress-track"><span id="progressFill"></span></div><div class="footer-meta"><span id="progressLabel">阅读进度 0%</span><span id="pdfPageControls" hidden><span id="pageLabel">1 / 1</span></span><span id="ebookNav" hidden><span id="leaf"></span></span><button class="small-button" id="retrySave" type="button" hidden>重试保存</button><span id="remaining"></span><span id="saveLabel">阅读位置自动保存</span></div><div class="options"><button id="prevPage" hidden>上一页</button><button id="prevLeaf" hidden>上一页</button><button id="prevChapter">上一章</button><input id="seek" type="range" min="0" max="1000" aria-label="进度"><button id="nextPage" hidden>下一页</button><button id="nextLeaf" hidden>下一页</button><button id="nextChapter">下一章</button></div>
+      <div class="options"><button id="navOpen" class="nav-button">目录</button><button id="listen">听书</button><button data-open="background">外观与背景</button><button id="settings" class="nav-button" aria-label="阅读设置">字体与排版</button><button data-open="more">更多设置</button></div></footer>
+    </main>
+  </div>
+  <dialog id="coverNotice" class="panel"><h2>更换封面<button class="done">完成</button></h2><p id="coverNoticeText"></p></dialog>
+  <dialog id="importResult" class="panel"><h2>导入书籍</h2><p id="importStatus" role="status"></p><progress id="importProgress" aria-label="导入进度"></progress><ul id="importReasons"></ul><form method="dialog"><button class="link" id="importDone">完成</button></form></dialog>
+  <div id="pick" hidden><div id="overlap"><button id="older">‹</button><span id="which"></span><button id="newer">›</button></div><time id="changed"></time><p id="thought"></p><button data-color="yellow">●</button><button data-color="green">●</button><button data-color="coral">●</button><button data-color="purple">●</button><button data-line="background">底色</button><button data-line="underline">实线</button><button data-line="wavy">波浪</button><button id="tagNote">标签</button><button id="think">编辑想法</button><button id="copyQuote">复制原文</button><button id="timeline">全书时间线</button><button id="define">查词</button><button id="encyclopedia" hidden>百度搜索</button><button id="erase">删除划线</button><button id="makeCard">生成金句图</button></div>
+      <dialog id="layout" class="panel">
+        <h2>字体与排版<button class="done">完成</button></h2><label>横屏双页模式<input id="landscapeSpread" type="checkbox" checked></label>
+        <div id="txtControls" class="controls"><span class="control-divider"></span><span>字号</span><button id="fontDecrease" class="small-button" type="button" aria-label="缩小字号">A−</button><span id="fontValue">18</span><button id="fontIncrease" class="small-button" type="button" aria-label="放大字号">A＋</button></div><div class="options" id="faces"><button>默认</button><button>宋体</button><button>楷体</button><button>黑体</button></div>
+        <div class="options" id="lines"><button>紧凑</button><button>标准</button><button>舒展</button></div><label>本地字体<select id="face"><option value="var(--font-serif)">宋体</option><option value="var(--font-ui)">黑体</option><option value="var(--font-kai)">楷体</option></select><input id="fontFile" type="file" accept=".ttf,.otf" hidden><button class="pill" data-click="fontFile">导入本地字体</button></label>
+        <details><summary>间距微调</summary><label>段距<input id="paragraphGap" type="range" min="0" max="24" value="14"></label>
+        <label>字距<input id="letterGap" type="range" min="0" max="4" value="0"></label>
+        </details><label>首行缩进<input id="indent" type="checkbox"></label>
+        <label>两端对齐<input id="justify" type="checkbox"></label>
+        <label>简繁转换（TXT）<select id="convert"><option value="">原文</option><option value="cn">简体</option><option value="tw">繁體</option></select></label>
+        <div id="textOptions">
+          <label>行距<input id="spacing" type="range" min="14" max="26" step="1"><output id="spacingValue"></output></label>
+          <label>正文宽度<input type="range" min="680" max="840" step="20" id="lineWidth"></label><label>边距<input id="margin" type="range" min="12" max="36" step="4"><output id="marginValue"></output></label>
+          <div class="ink-tools"><label>文字颜色 <input type="color" id="ink"></label><button id="resetInk" class="link">恢复默认</button></div>
+          <p id="contrast" role="status"></p>
+        </div>
+      </dialog>
+  <dialog id="transfer" class="panel"><h2>Wi-Fi 网页传书<button class="done">完成</button></h2><p>在同一局域网打开以下地址，拖入书籍。请仅在可信网络分享，关闭窗口或 10 分钟后停止。</p><img id="wifiQr" width="230"><p id="wifiURL" style="overflow-wrap:anywhere"></p></dialog>
+  <dialog id="share" class="panel"><h2>书摘卡片<button class="done">完成</button></h2><select id="template"></select><label>显示我的想法<input id="withNote" type="checkbox" checked></label><canvas id="quoteImage"></canvas><button class="link" id="saveCard">保存 PNG</button><button id="copyCard">复制图片</button></dialog>
+  <dialog id="voice" class="panel"><h2>本机听书<button class="done">完成</button></h2><label>语速<input type="range" min=".75" max="2" value="1" step=".25" id="rate"></label><label>定时<select id="timer"><option value="0">不限</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="60">60 分钟</option><option value="-1">本章结束</option></select></label><label>离线语音<select id="speakers"><option value="">本机默认</option></select></label><button class="link" id="startVoice">开始朗读</button><button class="link" id="endVoice">暂停</button></dialog>
+  <dialog id="navigate" class="panel">
+    <h2>阅读导航<button class="done">完成</button></h2>
+    <form id="findForm"><input type="search" id="keyword" placeholder="搜索正文，清空后查看目录" maxlength="100"><button>查找</button></form>
+    <form id="jumpPage"><input id="goPage" type="number" min="1" required><button>跳至该页</button></form>
+    <div id="tabs" class="options"><button data-tab="contents">目录</button><button data-tab="notes">划线与想法</button><button data-tab="marks" id="listMarks">书签</button></div>
+    <div class="options" id="chapterTools"><input placeholder="搜章节名" id="chapterQuery"><button id="reverse">正序</button><button id="rules">目录规则</button></div>
+    <button id="publicationContents" data-open="toc">打开电子书目录</button>
+    <p id="matches"></p><div id="entries"></div>
+  </dialog>
+  <dialog class="panel" id="rulesPanel"><h2>目录规则<button class="done">完成</button></h2>
+    <select id="rule"><option value="smart">智能综合</option><option value="standard">标准第 X 章 / 回</option><option value="number">纯数字序号</option><option value="nested">卷 + 章二级目录</option><option value="split">按字数均分</option><option value="custom">自定义正则</option></select>
+    <input id="pattern" placeholder="标题正则" maxlength="120"><output id="hits"></output><button id="applyRule">应用</button></dialog>
+  <dialog id="guide" class="panel"><h2>自定义书源指南<button class="done">完成</button></h2>
+    <p>纯净版不提供书源或书籍。在「找书 → 书源管理」中选择本地 JSON，或输入你有权使用的 HTTPS 订阅地址。</p>
+    <p>只添加可信来源。搜索词及访问请求会发送到你启用的服务。可随时在书源管理中停用或移除。</p></dialog>
+  <dialog id="editor" class="panel"><h2 id="editorTitle"></h2><form method="dialog"><textarea id="editorText" autofocus></textarea><div class="options"><button value="cancel">取消</button><button class="primary-button" value="save">保存</button></div></form></dialog>
+  <dialog id="renamePanel" class="panel"><h2>修改显示名称<button class="done">取消</button></h2><form id="renameForm"><input id="alias" required maxlength="100"><button>保存</button></form></dialog>
+  <dialog id="backupPanel" class="panel">
+    <h2>备份与恢复<button class="done">完成</button></h2>
+    <p>备份包含书籍原文、进度、书签、显示名、阅读时长、热力图和阅读设置。文件未加密，请保存在私人目录。回收站、配对信息、自选图片和超过 50 MB 的旧书不随包导出。</p>
+    <button class="link" id="saveBackup">导出到文件</button><label>已有书合并批注<input type="checkbox" id="mergeBackup" checked></label><button class="link" id="loadBackup">从文件恢复</button>
+    <input type="file" id="backupFile" hidden><p id="backupStatus" role="status"></p>
+  </dialog>
+  <dialog id="trash" class="panel"><h2>书架回收站<button class="done">完成</button></h2>
+    <p>移出的书保留 7 天。恢复时会保留原来的进度和笔记。</p>
+    <section id="trashRows"></section><button id="emptyTrash" class="link">清空回收站</button>
+    <button id="clearCache" class="link">清理缓存</button><p role="status" id="trashStatus"></p>
+  </dialog>
+  <dialog id="skin" class="panel"><h2>软件主题<button class="done">完成</button></h2>
+    <label class="followRow">跟随系统深浅色<input type="checkbox" role="switch" id="skinFollow"></label>
+    <section id="skinSlots" hidden>
+      <button id="skinDay"><small>白日主题 · 浅色模式</small><strong></strong></button>
+      <button id="skinNight"><small>夜间主题 · 深色模式</small><strong></strong></button>
+    </section>
+    <p id="skinHint" aria-live="polite"></p>
+    <h3>普通主题</h3><div class="themes"><button data-art="bamboo">竹影青韵</button><button data-art="blossom">海棠春笺</button><button data-art="rain">江南烟雨</button><button data-art="ink">宣纸暖白</button><button data-art="amoled">墨夜纯黑</button><button data-art="navy">星夜藏青</button></div>
+    <h3>个性装扮</h3><div class="themes"><button data-art="cat">橘猫午茶</button><button data-art="galaxy">星海夜航</button><button data-art="berry">草莓手账</button><button data-art="forest">森屿萤火</button></div>
+  </dialog>
+  <dialog id="stats" class="panel">
+    <h2>阅读时光<button class="done">完成</button></h2>
+    <div id="goalCard"><strong id="goalRing"></strong><div><b id="goalToday"></b><p id="streak"></p><label>每日目标<select id="goal"><option>15</option><option selected>30</option><option>45</option><option>60</option></select> 分钟</label></div></div>
+    <div id="week"></div><section class="chart">近一年阅读热力图<div id="heat"></div></section><section id="summary"></section>
+    <h3>每日阅读</h3><div id="dayRows"></div>
+    <h3>每本书累计</h3><div id="bookRows"></div>
+    <p>包含本机及已合并的阅读时长。切至后台或 5 分钟无操作后暂停，恢复阅读后继续。移除书籍会保留时长。</p>
+    <button id="clearStats" class="link">清空阅读统计</button>
+  </dialog>
+  <dialog id="removeChoice"><form method="dialog"><strong>移出书架</strong><p>仅移除本机后，同步时需确认才会传回。全端删除会在同步时请求对方确认。</p><button class="sync-toggle" value="cancel">取消</button><button class="sync-toggle" value="local">仅移除本机</button><button class="sync-toggle" value="all">全端删除</button></form></dialog>
+  <dialog id="syncChoice"  aria-label="选择同步方式"><form method="dialog"></form></dialog>
+  <div id="dropOverlay" class="drop-overlay" hidden><div>松开即可导入 TXT / PDF</div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+      <dialog class="panel" id="alternatives"><h2>换源<button class="done">完成</button></h2><p id="switchHint"></p><section id="choices"></section></dialog>
+      <dialog class="panel" id="trial"><h2><span id="trialTitle"></span><button class="done">完成</button></h2><div class="trialBar"><select id="trialToc"></select></div><div><span id="trialInfo"></span></div><div id="intro"></div><button id="expandIntro" hidden>展开</button><div id="matchHint"></div><article></article><button id="nextTrial">下一章</button>
+        <footer class="bookActions"><button id="trialStar"></button><button id="cacheAll">下载并加入书架</button></footer></dialog>
+      <dialog class="panel" id="fileDetail"><h2><span id="fileTitle"></span><button class="done">完成</button></h2><p id="fileInfo"></p>
+        <footer class="bookActions"><button id="fileStar"></button><button id="fileSave">下载并加入书架</button></footer></dialog>
+</body>
+</html>

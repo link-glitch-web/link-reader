@@ -1,0 +1,107 @@
+
+:root {
+  --font-ui: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", -apple-system, sans-serif;
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-kai: "LXGW WenKai", "Kaiti SC", "STKaiti", serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --radius-xs: 6px;    /* 书封、小徽章 */
+  --radius-sm: 10px;   /* 按钮、输入框 */
+  --radius-md: 14px;   /* 卡片、胶囊 */
+  --radius-lg: 20px;   /* 底部抽屉 */
+  --radius-full: 9999px;
+
+  --shadow-book: 0 4px 12px rgba(24, 24, 27, 0.09), 0 1px 3px rgba(24, 24, 27, 0.06);
+  --shadow-card: 0 2px 10px rgba(24, 24, 27, 0.05);
+  --shadow-sheet: 0 -8px 28px rgba(0, 0, 0, 0.12);
+
+  /* 划线荧光 4 色 */
+  --hl-yellow: rgba(250, 204, 21, 0.34);
+  --hl-green:  rgba(52, 211, 153, 0.30);
+  --hl-coral:  rgba(251, 113, 133, 0.28);
+  --hl-purple: rgba(167, 139, 250, 0.30);
+}
+
+/* 1. 宣纸暖白（默认 · 东方出版纸墨感） */
+[data-theme="paper"] {
+  --bg-app:        #F7F5F0;
+  --bg-surface:    #FFFFFF;
+  --bg-elevated:   #EFECE4;
+  --bg-reader:     #F6F2E9;
+  --text-primary:  #1F1D1A;
+  --text-secondary:#6B655D;
+  --text-muted:    #9B948B;
+  --border-subtle: rgba(31, 29, 26, 0.07);
+  --accent:        #1B5E4B;
+  --accent-soft:   rgba(27, 94, 75, 0.11);
+}
+
+/* 2. 极简纯白（微信读书经典清爽风） */
+[data-theme="pure"] {
+  --bg-app:        #F5F6F8;
+  --bg-surface:    #FFFFFF;
+  --bg-elevated:   #ECEEF2;
+  --bg-reader:     #FFFFFF;
+  --text-primary:  #18191C;
+  --text-secondary:#61666D;
+  --text-muted:    #9499A0;
+  --border-subtle: rgba(24, 25, 28, 0.06);
+  --accent:        #1B88EE;
+  --accent-soft:   rgba(27, 136, 238, 0.10);
+}
+
+/* 3. 青竹护眼（低蓝光柔和豆沙青） */
+[data-theme="bamboo"] {
+  --bg-app:        #EAF1EC;
+  --bg-surface:    #F5F9F6;
+  --bg-elevated:   #DDE8DF;
+  --bg-reader:     #E5EFE7;
+  --text-primary:  #1B2A21;
+  --text-secondary:#4F6357;
+  --text-muted:    #7D9285;
+  --border-subtle: rgba(27, 42, 33, 0.08);
+  --accent:        #226A4D;
+  --accent-soft:   rgba(34, 106, 77, 0.12);
+}
+
+/* 4. 羊皮暖褐（复古精装书页暖调） */
+[data-theme="parchment"] {
+  --bg-app:        #EFE6D5;
+  --bg-surface:    #F7F0E3;
+  --bg-elevated:   #E5D9C3;
+  --bg-reader:     #EDE2CD;
+  --text-primary:  #2E2216;
+  --text-secondary:#6E5A45;
+  --text-muted:    #9A856F;
+  --border-subtle: rgba(46, 34, 22, 0.09);
+  --accent:        #8C5327;
+  --accent-soft:   rgba(140, 83, 39, 0.12);
+}
+
+/* 5. 暮色柔灰（低对比护眼暗色，降低夜间眩光） */
+[data-theme="dusk"] {
+  --bg-app:        #1A1C20;
+  --bg-surface:    #23262C;
+  --bg-elevated:   #2D3139;
+  --bg-reader:     #1E2025;
+  --text-primary:  #CFD3DC;
+  --text-secondary:#8E94A0;
+  --text-muted:    #616773;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --accent:        #64A8E0;
+  --accent-soft:   rgba(100, 168, 224, 0.16);
+}
+
+/* 6. 墨夜纯黑（AMOLED 极黑省电夜读） */
+[data-theme="amoled"] {
+  --bg-app:        #000000;
+  --bg-surface:    #111215;
+  --bg-elevated:   #1C1E24;
+  --bg-reader:     #000000;
+  --text-primary:  #B8BCC6;
+  --text-secondary:#787D88;
+  --text-muted:    #4E525C;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --accent:        #4E9F84;
+  --accent-soft:   rgba(78, 159, 132, 0.18);
+}
